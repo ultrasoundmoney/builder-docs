@@ -27,13 +27,16 @@ Cielago considers candidate bundles greedily in descending order of their simula
       replacementSeqNumber, // (Optional) Number, monotonically increasing sequence for bundles sharing the same `replacementUuid`. Later bundles must have a higher sequence or they are dropped. If 0 or omitted, ordering falls back to builder receive time
       refundPercent,      // (Optional) Number, 0–99; percent of refund-tx ETH reward to refund
       refundRecipient,    // (Optional) Address, refund destination; defaults to first tx sender
-      refundTxHashes      // (Optional) Array[String] or null, max 1; the tx whose coinbase delta is the refund basis. Defaults to the last tx
+      refundTxHashes,     // (Optional) Array[String] or null, max 1; the tx whose coinbase delta is the refund basis. Defaults to the last tx
+      delayedRefund       // (Optional) Boolean, pay the refund later in a batch instead of in the block; see below
     }
   ]
 }
 ```
 
 `revertingTxHashes`, `droppingTxHashes`, and `refundTxHashes` may be omitted, set to `null`, or provided as arrays. Omitted and `null` values are treated as empty arrays.
+
+With `delayedRefund: true`, the refund is not paid by a transaction in the block. It is paid later, in a daily batch payout to the refund recipient. The payout is the full refund, with no payout transaction gas deducted. The flag only applies to bundles with a `refundPercent` above 0. It requires an API key in the `X-Api-Key` header: an unauthenticated bundle with `delayedRefund: true` is rejected with error `-32602`. You can track delayed refunds with [`ultrasound_getDelayedRefunds`](delayed-refunds.md).
 
 If your successive bundles are improving on the previous one (as opposed to being separate candidates) we strongly recommend using `replacementUuid` for efficient processing.
 

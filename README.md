@@ -4,6 +4,7 @@ Documentation for submitting Ethereum transactions and bundles to our builder.
 
 - [Bundle RPC](bundle-rpc.md) — `eth_sendBundle` and friends.
 - [Bundle tracing](bundle-tracing.md) — `ultrasound_getBundleTrace` for bundle lifecycle.
+- [Delayed refunds](delayed-refunds.md) — `ultrasound_getDelayedRefunds` and totals for refunds paid out in batches.
 
 ## Mainnet
 
@@ -17,7 +18,7 @@ Pubkeys:
 0x8330662d8e0ae9a2f3e6d4e7067ab2bd7d383d5b1e3915c35a7c5a72e7becc00cb0c217b8c8a1465e3bb8ba09c9528a7
 ```
 
-Bundle tracing: `https://builder-data.ultrasound.money`
+Bundle tracing and delayed refunds: `https://builder-data.ultrasound.money`
 
 ### EU
 
@@ -45,7 +46,7 @@ Pubkeys:
 ```
 
 
-Bundle tracing: `https://builder-data-hoodi.ultrasound.money`
+Bundle tracing and delayed refunds: `https://builder-data-hoodi.ultrasound.money`
 
 ### EU
 
