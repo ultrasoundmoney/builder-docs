@@ -38,7 +38,8 @@ All numbers are hex-encoded. Block ranges are inclusive. Results only cover bloc
         "blockNumber": "0x194ca7b",
         "hash": "0x12407a759f41d23594b381b03ce81c88025108357f3be552296adc8154d6e090",
         "recipient": "0xf6337b38141c019cf7cd7a5752cbdf041a270bbb",
-        "status": "received"
+        "refundTxHash": "0x…",
+        "status": "sent"
       }
     ],
     "nextCursor": "0x…",
@@ -48,7 +49,7 @@ All numbers are hex-encoded. Block ranges are inclusive. Results only cover bloc
 ```
 
 - `hash` is the bundle hash.
-- `status` is `pending` until the batch payout that covers the refund is settled on chain. After that it is `received`.
+- `status` is `pending` until the batch payout that covers the refund is settled on chain. After that it is `sent`, and `refundTxHash` is the payout transaction. Pending refunds have no `refundTxHash`.
 - Refunds come in pages of up to 1000, ordered by block number and then by bundle hash.
 - `nextCursor` is present while more refunds may follow. That is either because the page is full, or because the requested range reaches past `indexedUpTo`. To get the next page, repeat the request with the same parameters plus `cursor`. When the range reaches past `indexedUpTo`, the next page waits for indexing to catch up.
 
@@ -68,4 +69,4 @@ Takes the same `recipient`, `blockRangeFrom` and `blockRangeTo` parameters.
 }
 ```
 
-`pending` and `received` are sums in wei over the same refunds that `ultrasound_getDelayedRefunds` lists.
+`pending` and `received` are sums in wei over the same refunds that `ultrasound_getDelayedRefunds` lists. `received` sums the `sent` ones.
