@@ -15,7 +15,7 @@ All numbers are hex-encoded. Block ranges are inclusive. Results only cover bloc
   "method": "ultrasound_getDelayedRefunds",
   "params": [
     {
-      "recipient": "0xf6337b38141c019cf7cd7a5752cbdf041a270bbb",
+      "recipient": "0xf6337b38141c019cf7cd7a5752cbdf041a270bbb", // (Required)
       "blockRangeFrom": "0x194ca00", // (Optional) defaults to 0
       "blockRangeTo": "0x194cb00",   // (Optional) defaults to no upper bound
       "cursor": "0x…",               // (Optional) nextCursor from the previous page
