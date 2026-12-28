@@ -8,7 +8,14 @@ Unauthenticated requests are limited to 50 requests per minute per source IP. We
 
 ## Bundle inclusion
 
-Cielago considers candidate bundles greedily in descending order of their simulated total payment to the builder's coinbase address, after any configured refund. It does not rank by payment per unit of gas; lower gas use only breaks ties. Bundles are included when they fit the block's gas, blob-gas, nonce, and execution constraints.
+This section describes the current algorithm. It can change at any time, for example to rank by value per unit of gas, and we may run several algorithms in parallel.
+
+1. **Simulation.** Each bundle is simulated on its own at the top of the block. Its value is the total payment to the builder's coinbase address, after any configured refund. A bundle that fails this simulation is not considered for that block, even if an earlier transaction in the block would have made it valid.
+2. **Ranking.** Bundles and mempool transactions are ranked together in descending order of that value. The ranking does not use payment per unit of gas; lower gas use only breaks ties.
+3. **Building.** They are executed in that order, each on top of everything included before it. A bundle that fails at its position, or does not fit the block's gas, blob-gas or nonce constraints, is left out. Bundles are not re-ranked by what they pay at their position. The builder repeats this as new orders arrive.
+4. **End-of-block bundles.** Bundles sent with [`eth_sendEndOfBlockBundle`](#eth_sendendofblockbundle) skip the steps above. They are simulated on the state after all other orders, ranked by what they pay there, and appended in that order. The number evaluated per block is limited.
+
+Mempool transactions that would revert are not included.
 
 ## eth_sendBundle
 
